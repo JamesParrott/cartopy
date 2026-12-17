@@ -51,7 +51,7 @@ jobs:
           (github.event_name == 'push' || github.event_name == 'pull_request')
         id: minimum-packages
         run: |
-          pip install cython==3.0 matplotlib==3.8 numpy==1.26 owslib==0.29 pyproj==3.6 pyshp, scipy==1.11 \
+          pip install cython==3.0 matplotlib==3.8 numpy==1.26 owslib==0.29 pyproj==3.6 pyshp scipy==1.11 \
             shapely==2.0
 
       - name: Coverage packages
