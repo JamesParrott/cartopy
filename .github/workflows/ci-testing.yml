@@ -17,7 +17,7 @@ defaults:
 
 jobs:
   tests:
-    if: github.repository == 'scitools/cartopy'
+    if: github.repository == 'JamesParrott/cartopy'
 
     runs-on: ${{ matrix.os }}
     strategy:
@@ -144,29 +144,7 @@ jobs:
           path: cartopy_test_output-${{ matrix.os }}-${{ matrix.python-version }}
 
   # Separate dependent job to only upload one issue from the matrix of jobs
-  create-issue:
-    if: ${{ failure() && github.event_name == 'schedule' }}
-    needs: [tests]
-    permissions:
-      issues: write
-    runs-on: ubuntu-latest
-    name: Create issue on failure
 
-    steps:
-      - name: Create issue on failure
-        uses: imjohnbo/issue-bot@3188c6ce06249206709d3b1f274d0d4c5a521601  # v3.4.5
-        with:
-          title: "[TST] Upcoming dependency test failures"
-          body: |
-            The build with nightly wheels from matplotlib, pyproj, scipy, shapely and
-            their dependencies has failed. Check the logs for any updates that need to
-            be made in cartopy.
-            https://github.com/${{github.repository}}/actions/runs/${{github.run_id}}
-
-          pinned: false
-          close-previous: false
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   conda-tests:
     # Tests our environment.yml file and will get the latest PROJ library
